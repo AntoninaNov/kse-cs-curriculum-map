@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSE BSc Cybersecurity — Curriculum Sequence Map & Audit</title>
+<style>
+  :root{
+    --bg:#eef1f6; --panel:#ffffff; --panel2:#f1f5fb; --line:#d3dbe8; --ink:#1b2433;
+    --mut:#5d6b82; --acc:#2563eb; --warn:#d97706; --bad:#dc2626; --ok:#059669;
+    --math:#6366f1; --prog:#0d9488; --sys:#0891b2; --sec:#2563eb; --offense:#dc2626;
+    --ai:#9333ea; --grc:#d97706; --prof:#64748b; --lang:#94a3b8;
+    --practice:#ca8a04; --attest:#db2777;
+    --edge:#7c8aa3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--acc)}
+  .wrap{max-width:1500px;margin:0 auto;padding:26px 22px 80px}
+  header h1{font-size:26px;margin:0 0 4px;letter-spacing:.2px}
+  header .sub{color:var(--mut);font-size:14px;margin-bottom:8px}
+  .pill{display:inline-block;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:3px 11px;margin:3px 6px 3px 0;font-size:12.5px;color:var(--mut)}
+  .pill b{color:var(--ink)}
+  section{margin-top:34px}
+  h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .n{display:inline-flex;width:25px;height:25px;border-radius:7px;background:var(--acc);
+    color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .lead{color:var(--mut);max-width:980px;margin:2px 0 16px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+  button.t{background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+  button.t:hover{border-color:var(--acc)}
+  button.t.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:6px 0 4px;font-size:12.5px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* ---- Flow diagram ---- */
+  .flowscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    box-shadow:0 1px 3px rgba(20,30,50,.05)}
+  #flow{position:relative;min-width:1460px}
+  .yearhead{display:grid;grid-template-columns:repeat(12,1fr);position:relative;z-index:3}
+  .yh{padding:9px 8px 5px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;
+    border-left:1px solid var(--line);background:var(--panel2)}
+  .yh b{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.2px;text-transform:none}
+  .yh .wk{color:#8492a8;font-size:10.5px}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);position:relative;z-index:2}
+  .col{border-left:1px solid var(--line);padding:8px 6px 16px;min-height:60px}
+  .col:last-child{border-right:1px solid var(--line)}
+  .credlbl{font-size:10.5px;color:#6b7689;text-align:center;margin:2px 0 8px;
+    padding:2px;border-radius:5px;background:#eef2f7;border:1px solid var(--line)}
+  .credlbl.over{color:#fff;background:var(--warn);border-color:var(--warn);font-weight:700}
+  .credlbl.heavy{color:#7a4a06;background:#fde6c4;border-color:#f3cf9a;font-weight:600}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);
+    border-left:4px solid var(--mut);border-radius:8px;padding:6px 7px;margin:0 0 7px;
+    cursor:default;transition:.13s;z-index:2;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+  .card:hover{border-color:var(--acc);transform:translateY(-1px);z-index:6;box-shadow:0 4px 12px rgba(20,30,50,.14)}
+  .card .code{font-size:11px;font-weight:700;letter-spacing:.3px}
+  .card .nm{font-size:10.5px;color:var(--mut);line-height:1.3;margin-top:1px}
+  .card .cr{position:absolute;top:5px;right:6px;font-size:10px;color:#8492a8}
+  .card .flag{position:absolute;top:-7px;left:-7px;width:17px;height:17px;border-radius:50%;
+    background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:flex;
+    align-items:center;justify-content:center;z-index:7;cursor:help;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .card.warnf{border-left-color:var(--warn)}
+  .clegend{margin:0 0 14px}
+  .clegend .clbl{color:var(--ink);font-weight:600;margin-right:2px}
+  .band{display:grid;grid-template-columns:repeat(12,1fr);border-top:2px dashed var(--line);background:#f7f9fc}
+  .bandlbl{grid-column:1 / -1;padding:8px 10px 2px;font-size:11.5px;color:var(--mut);
+    text-transform:uppercase;letter-spacing:.5px}
+  .col.el{padding-top:4px}
+  .card.elec{background:#f3f6fb;border-style:dashed}
+  .hint{font-size:12px;color:#7a869c;margin-top:8px}
+
+  /* ---- Knowledge swimlanes ---- */
+  .lanescroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  table.lanes{border-collapse:collapse;min-width:1380px;width:100%;font-size:11px}
+  table.lanes th,table.lanes td{border:1px solid var(--line);vertical-align:top}
+  table.lanes thead th{background:var(--panel2);color:var(--mut);padding:7px 6px;
+    font-weight:600;font-size:11px}
+  table.lanes thead th.yr{color:var(--ink)}
+  td.lane{padding:6px 7px;width:130px;font-weight:600;background:var(--panel2)}
+  td.cell{padding:5px 5px;min-width:96px}
+  td.cell.empty{background:#f5f7fa}
+  td.cell.gap{background:repeating-linear-gradient(45deg,#fde0e0,#fde0e0 6px,#fbeeee 6px,#fbeeee 12px)}
+  .chip{display:block;border-radius:5px;padding:2px 5px;margin:2px 0;font-size:10.5px;
+    border:1px solid transparent}
+  .chip.m{font-weight:600}
+  .chip.e{border-style:dashed}
+  .lanestat{font-size:11.5px;color:var(--mut);margin:8px 2px 0}
+
+  /* ---- Workload chart ---- */
+  .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;
+    height:240px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    padding:16px 12px 8px;position:relative;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+  .barcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .bar{width:62%;border-radius:5px 5px 0 0;background:var(--acc);position:relative;transition:.2s}
+  .bar.over{background:var(--warn)}
+  .bar.light{background:var(--prof)}
+  .barv{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .barx{font-size:10px;color:var(--mut);text-align:center;line-height:1.2}
+  .refline{position:absolute;left:12px;right:12px;border-top:2px dashed #dc262688}
+  .refline span{position:absolute;right:0;top:-15px;font-size:10px;color:#c0392b;background:var(--panel);padding:0 4px}
+
+  /* ---- Findings (columns by type) ---- */
+  .fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+  @media(max-width:1320px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:920px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.fgrid{grid-template-columns:1fr}}
+  .fcol{background:transparent}
+  .fcol h3.cat{font-size:13px;margin:0 0 10px;padding:8px 10px;border-radius:9px;
+    color:#fff;letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between}
+  .fcol.seq h3.cat{background:#2563eb}
+  .fcol.load h3.cat{background:#d97706}
+  .fcol.cov h3.cat{background:#0d9488}
+  .fcol.trk h3.cat{background:#9333ea}
+  .fcol.meth h3.cat{background:#4338ca}
+  .cat .ct{background:rgba(255,255,255,.25);border-radius:999px;padding:1px 8px;font-size:11px}
+  .find{border:1px solid var(--line);border-radius:11px;background:var(--panel);
+    padding:12px 13px;margin:0 0 11px;border-top:3px solid var(--mut);
+    box-shadow:0 1px 2px rgba(20,30,50,.05)}
+  .find.high{border-top-color:var(--bad)}
+  .find.med{border-top-color:var(--warn)}
+  .find.low{border-top-color:var(--acc)}
+  .find .id{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.5px}
+  .find h4{margin:3px 0 6px;font-size:13.5px;line-height:1.35}
+  .sev{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+    padding:2px 7px;border-radius:999px;float:right;margin-left:6px}
+  .sev.high{background:#fbe3e3;color:#b42121}
+  .sev.med{background:#fcedd6;color:#9a6206}
+  .sev.low{background:#e0ebfd;color:#1d4ed8}
+  .find p{margin:5px 0 0;color:#3a465b;font-size:12.5px}
+  .find .fix{margin-top:8px;color:var(--mut);font-size:12px;border-top:1px dashed var(--line);padding-top:7px}
+  .find .fix b{color:var(--ok)}
+  .finfo{display:inline-flex;width:14px;height:14px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel2);color:var(--mut);font-size:9.5px;font-weight:700;font-style:italic;
+    align-items:center;justify-content:center;cursor:help;vertical-align:middle;margin-left:3px}
+  .finfo:hover{border-color:var(--acc);color:var(--acc)}
+  code{background:#eef2f8;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11.5px;color:#1d4ed8}
+
+  /* ---- РН coverage ---- */
+  table.rn{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px;background:var(--panel);
+    border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+  table.rn th,table.rn td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  table.rn th{background:var(--panel2);color:var(--mut);font-weight:600}
+  .tag{display:inline-block;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:600}
+  .tag.man{background:#d6f3e6;color:#067a52}
+  .tag.thin{background:#fcedd6;color:#9a6206}
+  .tag.elec{background:#fbe3e3;color:#b42121}
+  .foot{margin-top:40px;color:#7a869c;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+
+  #tip{position:fixed;z-index:50;max-width:340px;background:#1b2433;color:#dfe5ee;font-size:12px;
+    line-height:1.45;padding:10px 13px;border-radius:9px;box-shadow:0 6px 22px rgba(0,0,0,.32);
+    pointer-events:none;opacity:0;display:none}
+  #tip.show{opacity:1;display:block}
+  #tip .tip-h{font-weight:700;font-size:12.5px;margin-bottom:7px;color:#fff}
+  #tip .tip-row{margin:6px 0;font-size:11.5px;line-height:1.45}
+  #tip .tip-chip{display:inline-block;border-radius:4px;padding:1px 6px;font-size:9px;font-weight:700;
+    color:#fff;margin-right:6px;text-transform:uppercase;letter-spacing:.4px;vertical-align:middle}
+  #tip .tip-id{color:#9aa6bd;font-size:9.5px;margin-left:5px}
+  #tip b{color:#ffc9c9}
+  @media(max-width:760px){.bars{height:210px}.wrap{padding:18px 12px 60px}}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="wrap">
+
+<header>
+  <h1>BSc Cybersecurity — Curriculum Sequence Map &amp; Audit</h1>
+  <div class="sub">Kyiv School of Economics · Faculty of Computer Science · OP edition 2025/2026‑2 (CS29) · specialty F5 Cybersecurity &amp; Information Protection</div>
+  <div>
+    <span class="pill"><b>240</b> ECTS total</span>
+    <span class="pill"><b>4</b> years · <b>12</b> terms</span>
+    <span class="pill"><b>46</b> mandatory / practice / attestation components</span>
+    <span class="pill"><b>32</b> elective components (pick 52 ECTS)</span>
+    <span class="pill"><b>27</b> program outcomes (РН)</span>
+    <span class="pill"><b>2</b> minors: InfoSec Management · Cybersecurity Engineering</span>
+  </div>
+</header>
+
+<!-- =================== DIAGRAM 1 =================== -->
+<section>
+  <h2><span class="n">1</span> Course sequence by term</h2>
+  <p class="lead">The guaranteed mandatory path (plus internships &amp; attestation) across the 12 terms, each course coloured by
+  knowledge track (legend). A <b>numbered badge</b> marks a course that carries review concerns — its colour is the severity
+  (<span style="color:var(--bad)">&#9679;</span> high · <span style="color:var(--warn)">&#9679;</span> medium ·
+  <span style="color:var(--acc)">&#9679;</span> low) and the number is how many. <b>Hover the badge</b> to read them,
+  categorised (sequencing, workload, data, duplication, level, coverage) — most are detailed in section&nbsp;4.
+  Electives sit in the dashed band below their term.</p>
+
+  <div class="controls">
+    <button class="t" id="bE" onclick="toggleElec()">Electives: shown</button>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="legend clegend" id="clegend"><span class="clbl">Concern types:</span></div>
+
+  <div class="flowscroll">
+    <div id="flow">
+      <div class="yearhead" id="yearhead"></div>
+      <div class="grid" id="grid"></div>
+      <div class="band" id="elecband"></div>
+    </div>
+  </div>
+  <div class="hint"><b>Hover a badge</b> to see that course's categorised concerns. Numbers under each term = mandatory ECTS
+  that term (electives add 12–24 more in Years III–IV); scroll horizontally for Years III–IV.</div>
+</section>
+
+<!-- =================== WORKLOAD =================== -->
+<section>
+  <h2><span class="n">2</span> Workload balance per term</h2>
+  <p class="lead">Mandatory ECTS scheduled in each term. The dashed line marks <b>20 ECTS</b> — the nominal full‑time
+  load for one term in this 3‑terms‑per‑year structure (60 ÷ 3). In Years III–IV students add 12–24 elective ECTS on top
+  of the bars shown, which is where the real overload appears (see findings W‑1…W‑3).</p>
+  <div class="bars" id="bars"></div>
+  <div class="lanestat">Year totals (mandatory + practice + attestation only): <b>Y1 = 63</b> · Y2 = 53 · Y3 = 37 (+electives) · Y4 = 35 (+electives). A balanced 60‑ECTS/year programme would spread these at ~20 ECTS per term.</div>
+</section>
+
+<!-- =================== DIAGRAM 2 =================== -->
+<section>
+  <h2><span class="n">3</span> Knowledge threads — who teaches what, and when</h2>
+  <p class="lead">Each row is a knowledge domain; each column a term. <b>Solid chips</b> = mandatory courses,
+  <span style="border-bottom:1px dashed #888">dashed chips</span> = electives that deliver that knowledge. Red hatched cells mark a
+  <b>gap</b> — the thread goes dormant for two or more terms, or restarts late. This is the "knowledge sequence":
+  read each row left‑to‑right to see how a competence is built up.</p>
+  <div class="lanescroll">
+    <table class="lanes" id="lanes"></table>
+  </div>
+  <div class="lanestat" id="lanenotes"></div>
+</section>
+
+<!-- =================== FINDINGS =================== -->
+<section>
+  <h2><span class="n">4</span> Findings — logical errors &amp; imbalances</h2>
+  <div class="fgrid" id="findings"></div>
+</section>
+
+<!-- =================== РН COVERAGE =================== -->
+<section>
+  <h2><span class="n">5</span> Outcome coverage (РН) — is every outcome guaranteed?</h2>
+  <p class="lead">The 27 program learning outcomes are promised to <b>every</b> graduate. But several are delivered only
+  by elective courses locked inside one minor — so whether a student achieves them depends on which minor they pick.
+  <span class="tag man">mandatory</span> = guaranteed · <span class="tag thin">thin</span> = only lightly touched in
+  the core · <span class="tag elec">elective‑only</span> = not guaranteed.</p>
+  <table class="rn" id="rntab"></table>
+</section>
+
+<div class="foot">
+  Built from <i>НП CS29.docx</i> (study plan) and <i>ОП СS29.docx</i> (educational program). Prerequisite arrows and
+  knowledge‑thread mappings are inferred from course content and the program's stated outcomes — they represent a
+  defensible reading for curriculum review, not an official prerequisite registry. Verify any specific edge against the
+  individual course syllabi before acting.
+</div>
+
+</div>
+
+<script>
+/* ----------------- DATA ----------------- */
+const TR = {
+  math:['Math & Theory','var(--math)'], prog:['Programming & SW','var(--prog)'],
+  sys:['Systems & Networks','var(--sys)'], sec:['Core Security / Defense','var(--sec)'],
+  offense:['Offensive / Threat / SOC','var(--offense)'], ai:['AI & Data','var(--ai)'],
+  grc:['Governance, Risk, Compliance','var(--grc)'], prof:['Professional / Soft skills','var(--prof)'],
+  lang:['Language','var(--lang)'], practice:['Internship','var(--practice)'], attest:['Attestation','var(--attest)']
+};
+const TERMS = [
+ ['Y1','Autumn',16],['Y1','Spring',15],['Y1','Summer',11],
+ ['Y2','Autumn',16],['Y2','Spring',15],['Y2','Summer',12],
+ ['Y3','Autumn',16],['Y3','Spring',15],['Y3','Summer',12],
+ ['Y4','Autumn',16],['Y4','Spring',15],['Y4','Summer',8]
+];
+const idx=(y,t)=>(y-1)*3+(t-1);
+
+// mandatory / practice / attestation
+// [code,name,year,term,cr,lec,prac,track,prereq[],flag]
+const M = [
+ ['ENG121','English I',1,1,4,0,60,'lang',[],null],
+ ['MATH101','Intro to Mathematics',1,1,5,18,60,'math',[],null],
+ ['KSE101','How to Study at KSE',1,1,1,16,0,'prof',[],null],
+ ['MATH115','Discrete Mathematics',1,1,6,10,60,'math',[],null],
+ ['CS201','Programming Basics',1,1,5,10,40,'prog',[],null],
+ ['CS101','CS Foundations',1,1,3,22,22,'prog',[],null],
+ ['SEC100','Cybersecurity Basics',1,2,3,23,22,'sec',['CS101'],null],
+ ['MATH112','Linear Algebra',1,2,3,12,24,'math',['MATH101'],null],
+ ['ENG122','English II',1,2,4,0,60,'lang',[],null],
+ ['MATH111','Intro to Calculus',1,2,6,30,60,'math',['MATH101'],null],
+ ['CS210','Algorithms & Data Structures',1,2,5,42,48,'prog',['CS201','MATH115'],null],
+ ['CS401','Intro to OOP',1,2,3,20,25,'prog',['CS201'],null],
+ ['ENG123','English III',1,3,2,0,30,'lang',[],null],
+ ['SEC705','Project Management Basics',1,3,4,15,15,'grc',[],null],
+ ['SEC703','System Administration Basics',1,3,3,12,6,'sys',['CS101'],'A'],
+ ['CS301','Intro to Databases',1,3,2,14,16,'prog',['CS201'],null],
+ ['STAT100','Probability Essentials',1,3,4,0,40,'math',['MATH101'],'B'],
+ ['SEC707','Social Engineering & Cybercrime',2,1,3,18,20,'offense',['SEC100'],'C'],
+ ['SEC708','InfoSec Management Basics',2,1,4,28,32,'grc',['SEC100'],null],
+ ['CS430','Networking Technologies & Security',2,1,6,16,64,'sys',['CS101'],null],
+ ['CS620','Web Concepts',2,1,4,30,30,'prog',['CS401'],null],
+ ['SCI400','Propaganda & Counter‑propaganda',2,1,3,23,22,'prof',[],null],
+ ['CS810','Cryptography',2,2,3,16,32,'sec',['MATH115','STAT100'],null],
+ ['SEC222','Pentesting Fundamentals',2,2,3,21,24,'offense',['CS430','SEC100'],'D'],
+ ['SEC225','OSINT Basics',2,2,4,0,24,'offense',['SEC100'],null],
+ ['AI101','Intro to AI',2,2,3,21,24,'ai',['MATH112','STAT100'],null],
+ ['CS490','Operating Systems',2,2,5,30,30,'sys',['CS101'],null],
+ ['ECON250','Big Data Analytics',2,2,4,22,36,'ai',['STAT100'],null],
+ ['CS701','Cloud Infrastructure Basics',2,3,4,14,16,'sys',['CS430'],null],
+ ['ENG210','English for Agile Teams',2,3,3,2,58,'lang',['ENG123'],null],
+ ['SEC200','AI in Cybersecurity',3,1,4,40,40,'ai',['AI101'],null],
+ ['SEC312','Cloud Infrastructure & Security',3,1,4,21,24,'sys',['CS701','CS430'],null],
+ ['SEC704','Security Architecture & Analysis',3,1,4,14,16,'sec',['SEC100','CS430'],null],
+ ['SEC321','SOC: Building & Maintenance',3,2,4,28,32,'offense',['CS430','SEC100'],null],
+ ['SEC370','Threat Modeling',3,2,3,16,64,'offense',['SEC222','SEC704'],null],
+ ['SEC322','Risk Management in IT',3,2,4,28,32,'grc',['SEC708','SEC705'],null],
+ ['SEC224','Technical Information Protection',3,3,5,28,32,'sec',['CS810'],null],
+ ['SEC228','Comprehensive Info Security System',3,3,4,26,26,'sec',['SEC708','SEC224'],null],
+ ['SEC411','Zero Trust Security',4,1,5,35,40,'sec',['SEC312','CS810','SEC704'],null],
+ ['SEC435','Negotiation & Conflict Resolution',4,1,4,40,40,'prof',[],null],
+ ['SEC007','Prep for State Qualification Exam',4,2,6,40,40,'prof',[],null],
+ ['IS2.CS','Internship II',2,3,4,4,0,'practice',['SEC222'],null],
+ ['IS3.CS','Internship III',3,3,5,4,0,'practice',['SEC321'],null],
+ ['IS4.CS','Internship IV',4,3,5,4,0,'practice',['SEC411'],null],
+ ['CP.CS','Capstone Project',4,3,12,20,0,'attest',['SEC228','SEC411','SEC370'],'E'],
+ ['ATF04','State Qualification Exam',4,3,3,20,0,'attest',['SEC007'],'E']
+];
+
+// electives: [code,name,minor,block,year,term,cr,track]
+const EL = [
+ ['SEC313','IT Systems Audit','M','A',3,1,3,'grc'],
+ ['SEC314','Cybersecurity Standards','M','A',3,1,4,'grc'],
+ ['SE440','SW Development Methodologies','M','A',4,1,4,'prog'],
+ ['SEC326','FinOps for Infra','M·E','B',3,2,3,'sys'],
+ ['SEC325','Security Incident Investigation','M','B',3,2,4,'offense'],
+ ['SEC324','Cybersecurity Compliance','M','B',3,2,4,'grc'],
+ ['SEC320','Cybersecurity Law & Ethics','M','B',4,2,4,'grc'],
+ ['SEC330','Public Speaking','M','C',3,3,3,'prof'],
+ ['SEC331','Cybersecurity Awareness','M','C',3,3,4,'prof'],
+ ['SEC410','Data Privacy','M','C',4,1,5,'grc'],
+ ['SEC412','Business Continuity','M','C',4,1,4,'grc'],
+ ['SEC413','Identity & Access Management','M','C',4,1,5,'sec'],
+ ['SEC422','Security Strategy & Program Mgmt','M','C',4,2,5,'grc'],
+ ['SEC420','Cybersecurity Economics','M','C',4,2,4,'grc'],
+ ['SEC421','Legal Aspects of Cybersecurity','M','C',4,2,4,'grc'],
+ ['SEC316','Security Monitoring','E','A',3,1,3,'offense'],
+ ['SEC315','Operating System Security','E','A',3,1,4,'sys'],
+ ['SEC300','Secure Development Methodologies','E','A',3,1,4,'prog'],
+ ['SEC328','Infrastructure & Security as Code','E','B',3,2,3,'sys'],
+ ['SEC329','Shift Left Security','E','B',3,2,3,'prog'],
+ ['SEC327','CI/CD Security','E','B',3,2,4,'prog'],
+ ['SE300','DevOps','E','C',3,3,4,'prog'],
+ ['SEC333','API Security','E','C',3,3,4,'prog'],
+ ['SEC414','Advanced Network & Workstation Security','E','C',4,1,5,'sec'],
+ ['SEC416','Security Tool Creation & Usage','E','C',4,1,5,'offense'],
+ ['SEC415','Reverse Engineering','E','C',4,1,5,'offense'],
+ ['SEC423','Ethical Hacking','E','C',4,2,6,'offense'],
+ ['SEC424','Threat Hunting & Intelligence','E','C',4,2,4,'offense'],
+ ['SEC425','DevSecOps','E','C',4,2,5,'prog']
+];
+
+const CCAT = {
+ seq:['Sequencing','#2563eb'], load:['Workload','#d97706'], data:['Data / НП','#dc2626'],
+ dup:['Duplication','#4338ca'], level:['Level','#9333ea'], cov:['Coverage','#0d9488']
+};
+/* per-course review concerns, categorised — surfaced on hover (replaces the prereq arrows).
+   each: [category, severity high|med|low, section-4 id or —, text]. */
+const CONCERNS = {
+ MATH115:[['load','high','W-1','Year 1 runs 24 ECTS in both Autumn and Spring (norm ~20) — heavy maths stacked with three programming courses.']],
+ MATH111:[['load','high','W-1','Year 1 Spring carries 24 ECTS — Calculus 6 + Linear Algebra alongside Algorithms and OOP.']],
+ KSE101:[['cov','low','C-2','РН3 (anti-corruption / integrity) is only lightly touched, mainly here — thin coverage.']],
+ CS210:[['level','med','M-2','Algorithms written at recall level — 13/15 outcomes start with "Know…"; should be Implement / Analyze.'],
+        ['seq','med','—','Assumes OOP, yet CS401 (OOP) sits in the same trimester (Y1 t2), not before it.']],
+ CS401:[['seq','low','—','Should precede CS210 (Algorithms uses OOP), but is scheduled in the same trimester.']],
+ SEC703:[['seq','med','S-3','System Administration is taught before Operating Systems (CS490, Y2 Spring) — the order is inverted.']],
+ STAT100:[['data','med','S-6','НП shows 0 lecture hours (40 practical only) — likely a plan data error; verify against the syllabus.']],
+ SEC707:[['data','high','S-6','НП lists 0 contact hours, but the real 2025/26 syllabus has 18 lecture + 20 practical — the plan row is wrong.'],
+         ['dup','med','M-1','Security-awareness programme duplicated with SEC708 — the same trimester (Y2 t1).']],
+ SEC708:[['level','med','M-2','Labelled "Basics" but demands Y3-level IB strategy, ROI/TCO and ISO 27005 / NIST / FAIR risk — deeper than its own follow-ons SEC322 / SEC321.'],
+         ['dup','med','M-1','Risk assessment, threat modeling, incident response and awareness all repeat in later courses.']],
+ CS430:[['data','high','—','ECTS mismatch — syllabus 5, НП 6; contact hours also diverge. Reconcile with the programme owner.'],
+        ['dup','low','M-1','Introduces cloud / AWS IAM, which is taught again in CS701 and SEC312.']],
+ CS620:[['level','med','M-2','All 7 outcomes are "basic understanding / familiarity" — too low for a 2nd-year web course; lift to Build / Implement.']],
+ SEC222:[['seq','med','S-4','Pentesting runs in parallel with Operating Systems (CS490); it assumes OS internals, so OS should precede it.']],
+ CS810:[['cov','med','M-4','Cryptography (РН18) rests on this single 3-ECTS course — a single touchpoint for a core competence.'],
+        ['data','med','—','НП lecture/practice split is swapped (16/32 vs syllabus 30/16); the % grade breakdown is missing.']],
+ SEC225:[['data','med','—','ECTS mismatch — syllabus 3, НП 4; НП shows 0 lectures. Verify the credit weight and hours.']],
+ CS701:[['dup','low','M-1','Cloud basics overlap with SEC312 and CS430 — define one introduction point.']],
+ SEC312:[['dup','med','M-1','Cloud / IAM overlaps CS701 and CS430; IAM policy types are also duplicated internally (29 outcomes → ~15).']],
+ SEC200:[['level','low','M-3','AI / ML thread is isolated — not carried into the later ML-driven SOC / threat courses.']],
+ SEC321:[['dup','low','M-1','Incident-response depth overlaps SEC708 and SEC007 — keep the depth here, others reference it.']],
+ SEC322:[['dup','med','M-1','Risk-assessment block fully duplicates SEC708 (ISO 27005 / NIST 800-30 / FAIR).']],
+ SEC370:[['dup','med','M-1','Threat-modeling hub — the topic also appears in five other courses; make this the single depth point.']],
+ SEC228:[['dup','low','M-1','Threat-modeling / incident-response overlap with earlier courses — reference, not re-teach.']],
+ SEC411:[['load','med','W-3','Y4 Autumn can stack three advanced electives (15 ECTS) on top of Zero Trust + Negotiation → ~24 ECTS.']],
+ SEC007:[['dup','low','M-1','Exam-prep review repeats threat-modeling / risk / IR — it should reference, not re-teach.']],
+ 'CP.CS':[['load','high','W-2','Y4 Summer (8 weeks): Capstone 12 + State Exam 3 + Internship 5 = 20 ECTS / 600 h at once.']],
+ 'ATF04':[['load','high','W-2','Terminal crunch — the State Exam shares the 8-week summer with Capstone and Internship IV.']],
+ 'IS4.CS':[['load','med','W-2','Internship IV competes with Capstone and the State Exam in the 8-week final term — consider moving to Y4 Spring.']],
+ SEC415:[['seq','high','S-2','Assumes assembly, memory layout and CPU architecture — nothing in the plan teaches these (a missing first link).']],
+ SEC416:[['seq','med','S-2','Also assumes low-level architecture that is not taught anywhere in the plan.']],
+ SEC325:[['data','low','S-5','Appears twice in the study plan — once with full hours, once as a 0-hour copy; remove the stray row.']],
+ SEC326:[['data','low','S-5','Cross-listed in both minors — tag as one shared listing so it counts once.']],
+ SEC412:[['cov','med','C-1','Sole carrier of РН9 (business continuity) — promised to all, but Management-minor only.']],
+ SEC424:[['cov','med','C-1','Sole depth for РН19 (threat intelligence) — Engineering-minor only.']],
+ SEC300:[['cov','high','S-1','One of the only courses delivering РН24 (secure SDLC) — all electives, Engineering-minor only; РН24 is promised to everyone.']],
+ SEC327:[['cov','high','S-1','Delivers РН24 (secure SDLC) but is an Engineering-minor elective — РН24 is promised to every graduate.']],
+ SEC329:[['cov','high','S-1','Delivers РН24 (secure SDLC) but is an Engineering-minor elective — not guaranteed to all.']],
+ SEC425:[['cov','high','S-1','Delivers РН24 (secure SDLC) but is an Engineering-minor elective — not guaranteed to all.']]
+};
+const NAME={}; M.forEach(c=>NAME[c[0]]=c[1]); EL.forEach(e=>NAME[e[0]]=e[1]);
+// the sequence canvas omits the cross-course 'duplication' lens (it lives in section 4)
+Object.keys(CONCERNS).forEach(k=>{ CONCERNS[k]=CONCERNS[k].filter(c=>c[0]!=='dup');
+  if(!CONCERNS[k].length) delete CONCERNS[k]; });
+
+/* ----------------- BUILD FLOW DIAGRAM ----------------- */
+const flowCredits = Array(12).fill(0);
+M.forEach(c=>flowCredits[idx(c[2],c[3])]+=c[4]);
+
+const yh=document.getElementById('yearhead');
+TERMS.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='yh';
+  d.innerHTML=`${t[0]}<b>${t[1]}</b><span class="wk">${t[2]} wks · ${flowCredits[i]} ECTS</span>`;
+  yh.appendChild(d);
+});
+
+const grid=document.getElementById('grid');
+const cols=[];
+for(let i=0;i<12;i++){
+  const col=document.createElement('div'); col.className='col';
+  const cl=document.createElement('div');
+  const cr=flowCredits[i];
+  cl.className='credlbl'+(cr>=24?' over':(cr>=21?' heavy':''));
+  cl.textContent=cr+' ECTS';
+  col.appendChild(cl);
+  grid.appendChild(col); cols.push(col);
+}
+M.forEach(c=>{
+  const [code,name,y,t,cr,lec,prac,tr]=c;
+  const con=CONCERNS[code]||[];
+  const card=document.createElement('div');
+  card.className='card'+(con.length?' warnf':''); card.id='c-'+code;
+  card.style.borderLeftColor='var(--'+tr+')';
+  card.innerHTML=`<span class="cr">${cr}</span><div class="code">${code}</div><div class="nm">${name}</div>`+
+    (con.length?`<div class="flag" data-code="${code}">${con.length>1?con.length:'!'}</div>`:'');
+  cols[idx(y,t)].appendChild(card);
+});
+
+/* custom tooltip — a course's categorised review concerns on hover */
+(function(){
+  const tip=document.getElementById('tip'), flow=document.getElementById('flow');
+  function render(code){
+    const con=CONCERNS[code]||[]; if(!con.length)return '';
+    let h=`<div class="tip-h">${code} · ${NAME[code]||''}</div>`;
+    con.forEach(([cat,sev,id,text])=>{
+      const cc=CCAT[cat]||['?','#64748b'];
+      h+=`<div class="tip-row"><span class="tip-chip" style="background:${cc[1]}">${cc[0]}</span>${text}`+
+         (id&&id!=='—'?`<span class="tip-id">${id}</span>`:'')+`</div>`;
+    });
+    return h;
+  }
+  function move(e){
+    const pad=14,r=tip.getBoundingClientRect();
+    let x=e.clientX+pad,y=e.clientY+pad;
+    if(x+r.width>innerWidth)x=e.clientX-r.width-pad;
+    if(y+r.height>innerHeight)y=e.clientY-r.height-pad;
+    tip.style.left=Math.max(6,x)+'px'; tip.style.top=Math.max(6,y)+'px';
+  }
+  flow.addEventListener('mouseover',e=>{
+    const f=e.target.closest('.flag'); if(!f)return;
+    tip.innerHTML=render(f.dataset.code); tip.classList.add('show'); move(e);
+  });
+  flow.addEventListener('mousemove',e=>{ if(e.target.closest('.flag')) move(e); });
+  flow.addEventListener('mouseout',e=>{ if(e.target.closest('.flag')) tip.classList.remove('show'); });
+})();
+
+/* elective band */
+const eb=document.getElementById('elecband');
+const lbl=document.createElement('div'); lbl.className='bandlbl';
+lbl.textContent='Elective pool (choose 52 ECTS) — InfoSec Management [M] · Cybersecurity Engineering [E]';
+eb.appendChild(lbl);
+const ecols=[];
+for(let i=0;i<12;i++){const col=document.createElement('div');col.className='col el';eb.appendChild(col);ecols.push(col);}
+EL.forEach(e=>{
+  const [code,name,minor,block,y,t,cr,tr]=e;
+  const con=CONCERNS[code]||[];
+  const card=document.createElement('div');
+  card.className='card elec'+(con.length?' warnf':''); card.style.borderLeftColor='var(--'+tr+')';
+  card.innerHTML=`<span class="cr">${cr}</span><div class="code">${code} <span style="color:#8492a8">${minor}·${block}</span></div><div class="nm">${name}</div>`+
+    (con.length?`<div class="flag" data-code="${code}">${con.length>1?con.length:'!'}</div>`:'');
+  ecols[idx(y,t)].appendChild(card);
+});
+
+/* legend */
+const lg=document.getElementById('legend');
+Object.entries(TR).forEach(([k,v])=>{
+  const s=document.createElement('span');
+  s.innerHTML=`<span class="dot" style="background:${v[1]}"></span>${v[0]}`;
+  lg.appendChild(s);
+});
+const cl=document.getElementById('clegend');
+Object.entries(CCAT).forEach(([k,v])=>{ if(k==='dup')return; const s=document.createElement('span');
+  s.innerHTML=`<span class="dot" style="background:${v[1]}"></span>${v[0]}`; cl.appendChild(s);});
+
+/* ----------------- ELECTIVE TOGGLE ----------------- */
+let elecOn=true;
+function toggleElec(){elecOn=!elecOn;document.getElementById('elecband').style.display=elecOn?'':'none';
+  const b=document.getElementById('bE');b.textContent='Electives: '+(elecOn?'shown':'hidden');b.classList.toggle('on',!elecOn);}
+
+/* ----------------- WORKLOAD BARS ----------------- */
+const bars=document.getElementById('bars');
+const maxCr=26;
+TERMS.forEach((t,i)=>{
+  const cr=flowCredits[i];
+  const col=document.createElement('div');col.className='barcol';
+  const h=Math.round(cr/maxCr*150);
+  const cls=cr>=22?'over':(cr<=12?'light':'');
+  col.innerHTML=`<div class="barv">${cr}</div><div class="bar ${cls}" style="height:${h}px"></div>
+    <div class="barx">${t[0]}<br>${t[1].slice(0,3)}</div>`;
+  bars.appendChild(col);
+});
+const ref=document.createElement('div');ref.className='refline';
+ref.style.bottom=Math.round(37 + (20/maxCr*150))+'px';
+ref.innerHTML='<span>20 ECTS · full‑time norm</span>';
+bars.appendChild(ref);
+
+/* ----------------- KNOWLEDGE LANES ----------------- */
+const laneOrder=['math','prog','sys','sec','offense','ai','grc','prof','lang'];
+const lanes=document.getElementById('lanes');
+let thead='<thead><tr><th>Knowledge thread</th>';
+TERMS.forEach((t,i)=>{thead+=`<th class="yr">${t[0]}<br><span style="font-weight:400;color:var(--mut)">${t[1].slice(0,3)}</span></th>`;});
+thead+='</tr></thead>';
+lanes.innerHTML=thead;
+const tb=document.createElement('tbody');
+
+function cellCourses(track,i){
+  const m=M.filter(c=>c[7]===track&&idx(c[2],c[3])===i);
+  const e=EL.filter(c=>c[7]===track&&idx(c[4],c[5])===i);
+  return {m,e};
+}
+const laneGaps={};
+laneOrder.forEach(track=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="lane" style="border-left:4px solid ${TR[track][1]}">${TR[track][0]}</td>`;
+  const activeM=[];
+  for(let i=0;i<12;i++){if(M.some(c=>c[7]===track&&idx(c[2],c[3])===i))activeM.push(i);}
+  const firstA=activeM[0], lastA=activeM[activeM.length-1];
+  let gaps=0;
+  for(let i=0;i<12;i++){
+    const {m,e}=cellCourses(track,i);
+    const td=document.createElement('td');
+    const inSpan = (firstA!==undefined && i>firstA && i<lastA);
+    const isGap = inSpan && m.length===0;
+    if(isGap)gaps++;
+    td.className='cell'+(m.length||e.length?'':(isGap?' gap':' empty'));
+    let html='';
+    m.forEach(c=>html+=`<span class="chip m" style="background:${TR[track][1]}1f;border-color:${TR[track][1]}80;color:#1b2433">${c[0]}</span>`);
+    e.forEach(c=>html+=`<span class="chip e" style="border-color:${TR[track][1]}70;color:var(--mut)">${c[0]}<span style="color:#9aa6bd"> ${c[2]}</span></span>`);
+    td.innerHTML=html;
+    tr.appendChild(td);
+  }
+  laneGaps[track]=gaps;
+  tb.appendChild(tr);
+});
+lanes.appendChild(tb);
+
+document.getElementById('lanenotes').innerHTML =
+ '<b>Reading the threads:</b> Math &amp; Theory is fully front‑loaded into Year 1 and never returns — fine for an applied '+
+ 'degree, but advanced cryptographic/statistical depth has no home later. The <b>AI &amp; Data</b> thread runs Y2→Y3 then '+
+ 'stops. <b>Offensive / SOC</b> and <b>Core Security</b> are the densest threads but are carried heavily by electives in '+
+ 'Years III–IV (dashed chips), which is exactly why outcome coverage depends on minor choice (section 5).';
+
+/* ----------------- FINDINGS (columns by type) ----------------- */
+const CATS = {
+ seq:['Sequencing & Logic','seq'], load:['Workload & Balance','load'],
+ cov:['Outcome Coverage','cov'], trk:['Tracks & Electives','trk'],
+ meth:['Methodology & Progression','meth']
+};
+// [cat, sev, id, title, body, fix]
+const F = [
+ ['seq','high','S‑1','Secure development is required of every graduate but taught by no mandatory course',
+  'Outcome <b>РН24</b> ("integrate security into the dev &amp; test cycle") is delivered only by <code>SEC300</code>, '+
+  '<code>SEC327</code>, <code>SEC329</code> and <code>SEC425</code> — <b>all electives</b>, all inside the <i>Engineering</i> '+
+  'minor. A <i>Management</i>‑minor student can graduate without any secure‑development course, yet РН24 is promised to everyone.',
+  'Make one secure‑SDLC course (e.g. <code>SEC300</code>) a mandatory core component, or add a small mandatory "Secure Development Foundations" in Y3.'],
+ ['seq','high','S‑2','No computer‑architecture / assembly course feeds Reverse Engineering',
+  'Reverse Engineering (<code>SEC415</code>) and Security Tool Creation (<code>SEC416</code>) in Y4 assume assembly, memory '+
+  'layout and CPU architecture. Nothing teaches these — Operating Systems (<code>CS490</code>) is closest and does not cover them. '+
+  'The low‑level/offensive track has a missing first link.',
+  'Insert a mandatory "Computer Architecture / Assembly Basics" in Y2, or add it explicitly inside CS490.'],
+ ['seq','med','S‑3','System Administration is taught before Operating Systems',
+  '<code>SEC703</code> sits in Y1 Summer; <code>CS490</code> Operating Systems only arrives in Y2 Spring. Administering systems '+
+  'before understanding what an OS is reverses the natural dependency.',
+  'Move OS earlier (Y2 Autumn) so it precedes sys‑admin, or reposition SEC703 to Y2.'],
+ ['seq','med','S‑4','Pentesting runs in parallel with Operating Systems, not after it',
+  '<code>SEC222</code> Pentesting and <code>CS490</code> Operating Systems are both in Y2 Spring. Pentesting assumes OS internals; '+
+  'Networking (<code>CS430</code>) is correctly placed before it, but OS is not.',
+  'Move Pentesting to Y2 Summer / Y3 Autumn so both Networking and OS precede it.'],
+ ['seq','low','S‑5','Duplicate / zero‑hour rows in the study plan',
+  '<code>SEC325</code> appears twice — once with full hours (Y3 Spring) and once as a 0‑hour copy (Y4 Spring). <code>SEC326</code> '+
+  'FinOps is cross‑listed in both minors. These create double‑counting risk in any automated tally.',
+  'Remove the stray 0‑hour SEC325 row; tag SEC326 as a shared cross‑listing so it counts once.'],
+
+ ['load','high','W‑1','Year 1 is overloaded: 63 ECTS, 24 in each of the first two terms',
+  'Against the ~20 ECTS/term norm (60 ÷ 3), Year 1 carries <b>63</b> for the year, with both Autumn and Spring running at '+
+  '<b>24 ECTS across 6 courses</b> — 20% over — including three heavy maths (Discrete 6, Calculus 6, Linear Algebra 3) '+
+  'alongside three programming courses. Classic first‑year overload that drives attrition.',
+  'Shift 3–6 ECTS (e.g. one maths or databases) into the light Y1 Summer (15) or Y2, bringing each term toward 20 ECTS.'],
+ ['load','high','W‑2','Final summer term stacks Capstone + Exam + Internship into 8 weeks',
+  'Y4 Summer is only 8 weeks yet holds Capstone (12) + State Exam (3) + Internship IV (5) = <b>20 ECTS / 600 h</b> at once '+
+  '(~75 h/week). Three terminal, high‑stakes deliverables compete for the same weeks.',
+  'Move Internship IV to Y4 Spring, or start the Capstone in Y4 Spring as a two‑term project.'],
+ ['load','med','W‑3','Heavy elective stacking in Y4 Autumn',
+  'Because each minor\'s Block C is "take all", three 5‑ECTS advanced courses can land in Y4 Autumn at once (Engineering: '+
+  '<code>SEC414</code>+<code>SEC416</code>+<code>SEC415</code> = 15) on top of mandatory Zero Trust (5) and Negotiation (4) → ~24 ECTS.',
+  'Spread Block C across Y3 Summer–Y4 Spring, or convert some "take all" courses to genuine choices.'],
+ ['seq','med','S‑6','Study‑plan contact hours contradict the actual syllabi',
+  'The uploaded study plan (НП) lists <code>SEC707</code> Social Engineering with <b>0 contact hours</b> (90 h self‑study) — '+
+  'but its real 2025/26 syllabus has <b>18 lecture + 20 practical</b> hours. <code>STAT100</code> (0 lectures) and '+
+  '<code>SEC225</code> (0 lectures) look like the same placeholder pattern. Any lecture/practical or contact‑hour analysis '+
+  'taken from the plan alone is therefore unreliable — credits (ECTS) appear sound, but the hour breakdown is not.',
+  'Reconcile every row of the НП against the course syllabi before trusting its hour columns; treat per‑hour figures as draft until verified.'],
+
+ ['cov','high','C‑1','Outcomes are not guaranteed because they live in different minors',
+  'The 27 РН are promised to <b>all</b> graduates, but Business Continuity (РН9 → <code>SEC412</code>), Threat Intelligence '+
+  '(РН19 → <code>SEC424</code>) and Secure Development (РН24) each sit in a single minor\'s elective block. Engineering students '+
+  'miss the management outcomes; Management students miss the engineering ones.',
+  'Pull at least one delivering course for each universal РН into the mandatory core or a shared cross‑minor block.'],
+ ['cov','low','C‑2','Two stated outcome topics have no clear course',
+  'РН6 explicitly lists <i>steganography</i> and <i>signal processing</i>; no course visibly covers these. РН3 (anti‑corruption / '+
+  'integrity) is asserted but only lightly touched, mainly via KSE101.',
+  'Map these topics to a syllabus explicitly, or trim the outcome wording to what is actually taught.'],
+
+ ['trk','med','T‑1','The two minors are asymmetric in their selection rules',
+  'Management requires <b>2/3 A + 3/4 B + all C</b>; Engineering requires <b>2/3 A + 2/4 B + all C</b>. Different B rules and '+
+  'different Block C sizes (Management C ≈ 34 ECTS; Engineering C ≈ 38 ECTS) make the tracks unequal in load and choice.',
+  'Align the selection rules and Block C sizes so both minors deliver comparable ECTS and optionality.'],
+ ['trk','low','T‑2','"Take all of Block C" leaves little real electivity',
+  'With Block C mandatory‑within‑minor and large, most of the 52 "elective" ECTS are effectively fixed once a minor is chosen. '+
+  'The program advertises individual trajectories but delivers two largely pre‑set tracks.',
+  'Shrink Block C and widen A/B for real choice — or relabel these as concentration cores, not electives.'],
+
+ ['meth','high','M-1','The same topics are re-taught across courses with no division of depth',
+  'Distinct from the plan-row duplicates in S-5 — these are whole <b>topics</b> repeated across <i>different</i> courses. '+
+  '<b>Threat modeling / MITRE ATT&amp;CK</b> appears in six (<code>SEC370</code>, <code>SEC708</code>, <code>SEC707</code>, '+
+  '<code>SEC322</code>, <code>SEC228</code>, <code>SEC007</code>); <b>risk assessment</b> (ISO 27005 / NIST 800-30 / FAIR) in '+
+  '<code>SEC708</code>&rarr;<code>SEC322</code>&rarr;<code>SEC007</code>; <b>cloud / AWS IAM</b> in <code>CS701</code> / '+
+  '<code>SEC312</code> / <code>CS430</code>; <b>incident response</b> in <code>SEC708</code> / <code>SEC321</code>; and a '+
+  '<b>security-awareness programme</b> in both <code>SEC707</code> and <code>SEC708</code> — the <i>same</i> trimester (Y2 t1). '+
+  'IAM policy types also repeat inside <code>SEC312</code> itself.',
+  'Assign one introduction point per topic (threat modeling &rarr; SEC370, risk &rarr; SEC322, IAM &rarr; SEC312, IR &rarr; SEC321); later courses reference it, not re-teach.'],
+ ['meth','med','M-2','A "Basics" course is pitched above its own later courses; two core courses below their level',
+  '<code>SEC708</code> "InfoSec Management <b>Basics</b>" (Y2 t1) already demands multi-year IB strategy, ROI/TCO budgeting and '+
+  'ISO 27005 / NIST 800-30 / FAIR risk work — <b>deeper than its own follow-ons</b> <code>SEC322</code> (Risk, Y3) and '+
+  '<code>SEC321</code> (SOC, Y3). Conversely <code>CS210</code> Algorithms (13/15 outcomes "Know…") and <code>CS620</code> '+
+  'Web (7/7 "basic familiarity") are written <b>below</b> their year.',
+  'Narrow SEC708 to fundamentals and forward-reference Y3; rewrite CS210 / CS620 outcomes to Implement / Analyze / Build.'],
+ ['meth','med','M-3','Foundational threads are front-loaded and never reused where they are needed',
+  '<b>Maths &amp; statistics</b> (MATH101/111/112/115, STAT100) finish in Year 1 and never return, yet <code>CS810</code> crypto, '+
+  '<code>AI101</code> and anomaly detection assume them and carry no maths outcome. The <b>AI / ML thread</b> '+
+  '(AI101, ECON250, SEC200) stops after Y3 t1 and is absent from the ML-driven SOC / threat-hunting courses '+
+  '(<code>SEC321</code>, electives). Skills sit in one lane instead of integrating across subjects (see section 3).',
+  'Add a reinforcing maths/stats touch inside crypto or AI; carry an explicit ML outcome into the SOC / threat courses.'],
+ ['meth','low','M-4','A core competence rests on a single course',
+  '<b>Cryptography</b> (РН18) is delivered by one mandatory 3-ECTS course, <code>CS810</code> — a single touchpoint for a '+
+  'profile competence, fragile if that one course changes. (The other thinly-covered skills — steganography РН6, '+
+  'reverse-engineering, threat-intel РН19, business-continuity РН9 — are already flagged in C-2, S-2 and C-1, so are not '+
+  'repeated here.)',
+  'Reinforce cryptographic reasoning in a later course (e.g. Zero Trust or networking) rather than relying on CS810 alone.'],
+ ['meth','med','M-5','Grade weighting can be audited for almost no course; where it can, it is balanced',
+  'Per-course concentration (Herfindahl &rarr; effective number of components, plus final / high-stakes share): only '+
+  '<b>5 of 63</b> syllabi expose a full %-weighted split and <b>7</b> more state a final-exam cap. Where readable, the final is '+
+  '≤ 40% and continuous work dominates — <b>no exam over-reliance</b>; the only mild flags are courses where one practical block '+
+  '≈ 60% (<code>SEC707</code>). For the other ~51 courses there is <b>no machine-readable weighting at all</b>.',
+  'Require a weight table (component = %, summing to 100) in every syllabus so assessment balance becomes computable programme-wide.']
+];
+
+/* what each check searched for — shown via the (i) on each finding */
+const SEARCHED = {
+ 'S-1':'Scanned every programme outcome (РН) for whether a delivering course is mandatory or elective-only.',
+ 'S-2':'Looked for courses whose assumed prior knowledge (assembly, CPU architecture) has no earlier course teaching it.',
+ 'S-3':'Checked prerequisite pairs where the prerequisite sits in a later term than the course that needs it.',
+ 'S-4':'Checked prerequisite pairs scheduled in the same term (parallel) instead of before the dependent course.',
+ 'S-5':'Scanned the study plan (НП) for duplicate course rows, 0-hour copies and cross-listings.',
+ 'S-6':'Compared НП contact-hour columns against the actual syllabus headers for mismatches.',
+ 'W-1':'Summed mandatory ECTS per term and compared each against the ~20 ECTS/term norm.',
+ 'W-2':'Looked for terminal terms where several high-stakes deliverables (capstone, exam, internship) co-occur.',
+ 'W-3':'Looked for terms where take-all elective blocks stack on top of the mandatory load.',
+ 'C-1':'Checked which universal outcomes (РН) are delivered only inside a single minor’s elective block.',
+ 'C-2':'Looked for stated outcome topics with no clearly mapped delivering course.',
+ 'T-1':'Compared the two minors’ selection rules and Block-C sizes for asymmetry.',
+ 'T-2':'Measured how much of the 52 “elective” ECTS is actually fixed once a minor is chosen.',
+ 'M-1':'Clustered canonical topics from learning-outcome text and flagged those in ≥2 courses without a depth split.',
+ 'M-2':'Compared each course’s cognitive level (Bloom verbs) against its place in the plan for inversions.',
+ 'M-3':'Traced each knowledge thread (section 3) for skills confined to one lane and never reused where assumed.',
+ 'M-4':'Counted how many courses deliver each important outcome (РН) and flagged single touchpoints.',
+ 'M-5':'Parsed per-course grade-weight tables; computed Herfindahl concentration, effective components and final share.'
+};
+const fc=document.getElementById('findings');
+Object.entries(CATS).forEach(([key,meta])=>{
+  const col=document.createElement('div');col.className='fcol '+meta[1];
+  const items=F.filter(f=>f[0]===key);
+  let html=`<h3 class="cat">${meta[0]}<span class="ct">${items.length}</span></h3>`;
+  items.forEach(f=>{
+    const [,sev,id,title,body,fix]=f;
+    const q=SEARCHED[id.replace(/\u2011/g,'-')]||'';
+    html+=`<div class="find ${sev}"><span class="sev ${sev}">${sev}</span><span class="id">${id}</span>`+
+      (q?` <span class="finfo" data-tip="${q}">i</span>`:'')+
+      `<h4>${title}</h4><p>${body}</p><div class="fix">↳ <b>Fix:</b> ${fix}</div></div>`;
+  });
+  col.innerHTML=html; fc.appendChild(col);
+});
+
+/* (i) tooltip on findings — reuses #tip */
+(function(){
+  const tip=document.getElementById('tip'), root=document.getElementById('findings');
+  function move(e){
+    const pad=14,r=tip.getBoundingClientRect();
+    let x=e.clientX+pad,y=e.clientY+pad;
+    if(x+r.width>innerWidth)x=e.clientX-r.width-pad;
+    if(y+r.height>innerHeight)y=e.clientY-r.height-pad;
+    tip.style.left=Math.max(6,x)+'px'; tip.style.top=Math.max(6,y)+'px';
+  }
+  root.addEventListener('mouseover',e=>{
+    const t=e.target.closest('.finfo'); if(!t)return;
+    tip.innerHTML=`<div class="tip-row"><span class="tip-chip" style="background:#475569">Searched</span>${t.dataset.tip}</div>`;
+    tip.classList.add('show'); move(e);
+  });
+  root.addEventListener('mousemove',e=>{ if(e.target.closest('.finfo')) move(e); });
+  root.addEventListener('mouseout',e=>{ if(e.target.closest('.finfo')) tip.classList.remove('show'); });
+})();
+
+/* ----------------- РН COVERAGE TABLE ----------------- */
+const RN = [
+ ['РН1','Communicate in state &amp; English for professional work','man','ENG121‑123, ENG210, SEC007'],
+ ['РН2','Intercultural &amp; ethical team communication','man','KSE101, ENG210, SEC435'],
+ ['РН3','Apply anti‑corruption / integrity principles','thin','KSE101 (only lightly)'],
+ ['РН4','Decide under complex, uncertain conditions','man','SEC704, SEC322, CP.CS'],
+ ['РН5','Organise cross‑functional team work','man','SEC705, ENG210, internships'],
+ ['РН6','Apply info theory, statistics, crypto, <i>steganography, signal processing</i>','thin','MATH101/111/112/115, STAT100, CS810 — steganography &amp; signal processing uncovered'],
+ ['РН7','Apply UA &amp; international law, standards','thin','SEC708, SEC228 core; depth only in electives SEC314/324/320'],
+ ['РН8','Use modern infosec technologies, methods, models','man','Broad mandatory core'],
+ ['РН9','Model scenarios &amp; build business‑continuity plans','elec','SEC412 (Management Block C only)'],
+ ['РН10','Apply info‑protection methods per security policy','man','SEC100, SEC224, SEC228'],
+ ['РН11','Design/deploy/maintain HW &amp; SW security systems','man','SEC411, SEC704 (+SEC414/416 electives)'],
+ ['РН12','Procedures for cloud &amp; data‑center security tools','man','SEC312, CS701'],
+ ['РН13','Recovery &amp; backup management of systems','thin','SEC228 partial (+SEC412 elective)'],
+ ['РН14','Identify/assess/manage threats, incidents, risks','man','SEC322, SEC370, SEC228'],
+ ['РН15','Incident analysis, evidence, OSINT &amp; forensics','man','SEC225, SEC321 (+SEC325 elective)'],
+ ['РН16','Implement complex protection systems &amp; ISMS','man','SEC228, SEC708'],
+ ['РН17','Operate a cybersecurity management system','thin','SEC708 basics (+SEC422 elective for depth)'],
+ ['РН18','Cryptographic protection methods','man','CS810'],
+ ['РН19','Threat Intelligence collection &amp; analysis','elec','SEC424 (Engineering Block C); SEC321 touches it'],
+ ['РН20','Technical channels of leakage &amp; technical protection','man','SEC224'],
+ ['РН21','Implement Zero‑Trust models','man','SEC411'],
+ ['РН22','Programming for security tasks &amp; automation','thin','CS201/210/401 give programming; security tooling only in SEC416 elective'],
+ ['РН23','Analyse &amp; design secure systems per threat models','man','SEC370, SEC704'],
+ ['РН24','Secure SDLC — integrate security into dev &amp; test','elec','SEC300/327/329/425 — ALL electives, Engineering minor only'],
+ ['РН25','Apply &amp; adapt AI tools for cybersecurity','man','AI101, SEC200'],
+ ['РН26','Build/maintain monitoring, detection, threat hunting','man','SEC321 (+SEC316/424 electives)'],
+ ['РН27','Communicate risk to stakeholders; leadership','man','SEC435, SEC322, ENG210']
+];
+let rt='<tr><th style="width:55px">РН</th><th>Outcome</th><th style="width:120px">Coverage</th><th>Delivered by</th></tr>';
+RN.forEach(r=>{
+  const t=r[2]==='man'?'man':(r[2]==='thin'?'thin':'elec');
+  const lab=t==='man'?'mandatory':(t==='thin'?'thin':'elective‑only');
+  rt+=`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag ${t}">${lab}</span></td><td style="color:var(--mut)">${r[3]}</td></tr>`;
+});
+document.getElementById('rntab').innerHTML=rt;
+
+</script>
+</body>
+</html>
